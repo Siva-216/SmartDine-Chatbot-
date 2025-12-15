@@ -1,0 +1,151 @@
+.location-permission-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.location-permission-modal {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.location-permission-header h2 {
+  margin: 0 0 24px 0;
+  color: #333;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.location-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.location-permission-content h3 {
+  margin: 0 0 12px 0;
+  color: #333;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.location-permission-content p {
+  margin: 0 0 24px 0;
+  color: #666;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.permission-benefits {
+  margin-bottom: 32px;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 12px;
+  padding: 8px 0;
+}
+
+.benefit-icon {
+  margin-right: 12px;
+  font-size: 16px;
+}
+
+.benefit-item span:last-child {
+  color: #555;
+  font-size: 14px;
+}
+
+.location-permission-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-deny-location {
+  background: transparent;
+  color: #666;
+  border: 1px solid #ddd;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-deny-location:hover:not(:disabled) {
+  background: #f5f5f5;
+  border-color: #ccc;
+}
+
+.btn-deny-location:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-allow-location {
+  background: #ff6b35;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-allow-location:hover:not(:disabled) {
+  background: #e55a2b;
+}
+
+.btn-allow-location:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-skip-location {
+  background: transparent;
+  color: #666;
+  border: 1px solid #ddd;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-skip-location:hover:not(:disabled) {
+  background: #f5f5f5;
+  border-color: #ccc;
+}
+
+.btn-skip-location:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
