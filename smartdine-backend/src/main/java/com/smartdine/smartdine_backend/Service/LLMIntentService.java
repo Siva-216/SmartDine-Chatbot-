@@ -90,10 +90,8 @@ public class LLMIntentService {
     String content = root.get("choices").get(0)
         .get("message").get("content").asText();
 
-    // Log the raw response for debugging
     System.out.println("LLM Response: " + content);
     
-    // Clean the response - remove any markdown formatting or extra text
     String cleanedContent = content.trim();
     if (cleanedContent.startsWith("```json")) {
         cleanedContent = cleanedContent.substring(7);
@@ -103,7 +101,7 @@ public class LLMIntentService {
     }
     cleanedContent = cleanedContent.trim();
     
-    // Validate JSON format
+    
     if (!cleanedContent.startsWith("{") || !cleanedContent.endsWith("}")) {
         throw new Exception("Invalid JSON format from LLM: " + cleanedContent);
     }

@@ -34,7 +34,7 @@ public class User {
     @AllArgsConstructor
     public static class Location {
         private String type = "Point";
-        private double[] coordinates; // [longitude, latitude]
+        private double[] coordinates; 
         
         public Location(double longitude, double latitude) {
             this.coordinates = new double[]{longitude, latitude};
@@ -73,7 +73,7 @@ public class User {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class Message {
-        private String type; // "user" or "ai"
+        private String type;
         private String content;
         private LocalDateTime timestamp;
     }

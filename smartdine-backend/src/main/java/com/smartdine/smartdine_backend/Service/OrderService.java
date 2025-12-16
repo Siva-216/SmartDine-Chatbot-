@@ -22,7 +22,7 @@ public class OrderService {
         order.setEstimatedDeliveryTime(LocalDateTime.now().plusMinutes(30));
         order.setStatus(Order.OrderStatus.PLACED);
         
-        // Set restaurant name
+        
         if (order.getRestaurantId() != null) {
             try {
                 String restaurantName = restaurantService.GetResturantNamebyId(order.getRestaurantId());
@@ -46,7 +46,7 @@ public class OrderService {
     public List<Order> getOrdersByUserId(String userId) {
         List<Order> orders = orderRepository.findByUserId(userId);
         
-        // Populate restaurant names for existing orders that might not have them
+       
         for (Order order : orders) {
             if (order.getRestaurantName() == null && order.getRestaurantId() != null) {
                 try {

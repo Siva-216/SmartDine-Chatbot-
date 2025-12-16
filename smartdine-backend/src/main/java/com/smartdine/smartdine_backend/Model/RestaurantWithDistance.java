@@ -11,6 +11,6 @@ public class RestaurantWithDistance {
     
     public RestaurantWithDistance(Restaurant restaurant, double distanceKm) {
         this.restaurant = restaurant;
-        this.distanceKm = Math.round(distanceKm * 100.0) / 100.0; // Round to 2 decimal places
+        this.distanceKm = Math.round(distanceKm * 100.0) / 100.0; 
     }
 }

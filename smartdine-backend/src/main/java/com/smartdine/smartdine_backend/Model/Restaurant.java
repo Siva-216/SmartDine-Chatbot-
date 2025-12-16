@@ -38,7 +38,7 @@ public class Restaurant {
     @AllArgsConstructor
     public static class Location {
         private String type = "Point";
-        private double[] coordinates; // [longitude, latitude]
+        private double[] coordinates; 
         
         public Location(double longitude, double latitude) {
             this.coordinates = new double[]{longitude, latitude};

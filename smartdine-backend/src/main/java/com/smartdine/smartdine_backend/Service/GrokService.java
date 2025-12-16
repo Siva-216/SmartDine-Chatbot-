@@ -15,10 +15,7 @@ public class GrokService {
     @Value("${grok.api.key}")
     private String apiKey;
 
-    private static final String URL =
-        "https://api.groq.com/openai/v1/chat/completions";
-
-    // ✅ ADD THIS METHOD HERE
+    private static final String URL ="https://api.groq.com/openai/v1/chat/completions";
     private String cleanForJson(String text) {
         return text
             .replace("\\", "\\\\")
@@ -45,7 +42,6 @@ public class GrokService {
             "Food options:\n" + foodContext +
             "\nUser request: " + userPrompt;
 
-        // ✅ THIS IS THE FIX
         String safePrompt = cleanForJson(prompt);
 
         String body = String.format(

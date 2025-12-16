@@ -24,7 +24,6 @@ public class RecommendationService {
     @Autowired
     private GrokService grokService;
 
-    // ================= MAIN RECOMMEND =================
     public String handlePrompt(String prompt, Double lat, Double lon) {
         try {
             UserIntent intent = llmIntentService.extractIntent(prompt);
@@ -50,12 +49,12 @@ public class RecommendationService {
             return "No foods found in nearby restaurants.";
         }
 
-        // ✅ HARD FILTER – BUDGET ONLY
+        
         List<Food> budgetFoods = allFoods.stream()
                 .filter(f -> intent.getBudget() == null || f.getPrice() <= intent.getBudget())
                 .toList();
 
-        // ✅ SOFT RANKING
+        
         List<Food> rankedFoods = budgetFoods.stream()
                 .sorted((a, b) -> Integer.compare(
                         scoreFood(b, intent),
@@ -64,7 +63,7 @@ public class RecommendationService {
                 .limit(3)
                 .toList();
 
-        // ✅ FALLBACK
+        
         if (rankedFoods.isEmpty()) {
             rankedFoods = allFoods.stream()
                     .sorted(Comparator.comparing(Food::getRating).reversed())
@@ -86,40 +85,40 @@ public class RecommendationService {
         }
     }
 
-    // ================= FOOD SCORING =================
+    
     private int scoreFood(Food food, UserIntent intent) {
         int score = 0;
 
         if (food == null) return score;
 
-        // 🍛 Food name
+        
         if (intent.getFoodName() != null && food.getName() != null &&
             food.getName().toLowerCase()
                 .contains(intent.getFoodName().toLowerCase())) {
             score += 5;
         }
 
-        // 🌶️ Spicy
+        
         if (intent.isSpicy() && food.getTags() != null &&
             food.getTags().stream().anyMatch(t ->
                 t.toLowerCase().contains("spicy"))) {
             score += 3;
         }
 
-        // 🍽️ Cuisine
+        
         if (intent.getCuisine() != null && food.getCuisine() != null &&
             food.getCuisine().toLowerCase()
                 .contains(intent.getCuisine().toLowerCase())) {
             score += 3;
         }
 
-        // 😊 Mood
+        
         if (intent.getMood() != null && food.getMoodTags() != null &&
             food.getMoodTags().contains(intent.getMood())) {
             score += 2;
         }
 
-        // ⭐ Rating
+        
         if (food.getRating() > 0) {
             score += (int) Math.round(food.getRating());
         }
@@ -127,7 +126,7 @@ public class RecommendationService {
         return score;
     }
 
-    // ================= NORMALIZE FOOD =================
+    
     private void normalizeFoodName(UserIntent intent) {
         if (intent == null || intent.getFoodName() == null) return;
 
@@ -144,7 +143,7 @@ public class RecommendationService {
         if (name.contains("biryani")) intent.setFoodName("biryani");
     }
 
-    // ================= CONTEXT BUILDER =================
+    
     private String buildFoodContext(
             List<Food> foods,
             List<RestaurantWithDistance> restaurants) {
@@ -170,7 +169,7 @@ public class RecommendationService {
         return sb.toString();
     }
 
-    // ================= SURPRISE ME =================
+    
     public String getSurpriseRecommendation(Double lat, Double lon) {
 
         List<RestaurantWithDistance> nearbyRestaurants =
@@ -193,7 +192,7 @@ public class RecommendationService {
             return "No foods found nearby.";
         }
 
-        // ⭐ QUALITY FILTER
+        
         List<Food> qualityFoods = allFoods.stream()
                 .filter(f -> f.getRating() >= 4.0)
                 .toList();
@@ -202,7 +201,7 @@ public class RecommendationService {
             qualityFoods = allFoods;
         }
 
-        // 🎲 RANK + RANDOM
+        
         List<Food> ranked = new ArrayList<>(qualityFoods.stream()
                 .sorted((a, b) -> Integer.compare(
                         surpriseScore(b),
@@ -227,7 +226,7 @@ public class RecommendationService {
         }
     }
 
-    // ================= SURPRISE SCORE =================
+   
     private int surpriseScore(Food food) {
         int score = 0;
 
